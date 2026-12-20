@@ -1,12 +1,12 @@
 <!doctype html><html lang="es"><head>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3625482133841195" crossorigin="anonymous"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cotizador | Inovation Store</title><link rel="stylesheet" href="styles.css?v=28"></head><body><header class="site"><div class="header-in"><a class="logo" href="index.html"><img src="assets/logo.png" alt="Inovation Store"><span><b>INOVATION STORE</b><small>BLANCOS PARA EL HOGAR</small></span></a><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button><nav class="main"><a href="index.html">Inicio</a><div class="drop"><a href="tienda.html">Tienda ▾</a><div class="submenu"><a href="tienda.html">Tienda — Ver todo</a><a href="todo.html">Todos los productos</a><a href="edredones.html">Edredones</a><a href="sabanas.html">Sábanas</a><a href="sabanas-bambu.html">Sábanas de Bambú</a><a href="almohadas.html">Almohadas</a><a href="cortinas.html">Cortinas Blackout</a><a href="cubrecolchones.html">Cubrecolchones</a><a href="protectores.html">Protectores de Colchón</a></div></div><a href="viste-tu-cama.html">Viste tu Cama</a><a href="cotizador.html" class="active">Cotizador</a><a href="ofertas.html">Ofertas</a><a href="videos.html">Videos</a><a href="pass.html">Inovation Pass</a><a href="historia.html">Nosotros</a><a href="contacto.html">Contacto</a></nav><button class="cart-btn" type="button" onclick="openCart()">🛒 <span class="cart-label">Carrito</span> <span class="count cart-count">0</span></button></div></header><main><h1 class="page">Cotizador rápido</h1>
-<p class="lead">Arme su pedido, vea el total con envío y envíenos su cotización por WhatsApp. Envío gratis en compras de más de $1,000.</p>
+<p class="lead">Arme su pedido, vea el total con envío y envíenos su cotización por WhatsApp. Envío gratis en compras de más de $1,000. Y en el paquete edredón + sábanas + juego de almohadas, $200 de descuento automático en cualquier tamaño.</p>
 <style>
 .cz-wrap{max-width:760px;margin:0 auto;padding:0 14px 30px}
 .cz-cat{margin:22px 0 8px;color:#0B3D91;font-size:20px}
-.cz-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d9e2f2;border-radius:12px;padding:10px 12px;margin:8px 0}
-.cz-row .nm{flex:1;font-weight:600}
+.cz-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid #d9e2f2;border-radius:12px;padding:10px 12px;margin:8px 0}
+.cz-row .nm{flex:1 1 150px;font-weight:600}
 .cz-row .pr{color:#0B3D91;font-weight:700;white-space:nowrap}
 .cz-qty{display:flex;align-items:center;gap:8px}
 .cz-qty button{width:34px;height:34px;border-radius:50%;border:2px solid #E8A90C;background:#fff;color:#0B3D91;font-size:18px;font-weight:700;cursor:pointer}
@@ -30,8 +30,21 @@ var CZ=[
 ];
 var qty={}, ship=150;
 function money(n){return "$"+n.toLocaleString("es-MX");}
+var PKG=[["Individual",0,0,1],["Matrimonial",1,1,1],["Queen",2,2,1],["King",3,3,3]];
+function pkgPrice(p){return CZ[0].items[p[1]][1]+CZ[1].items[p[2]][1]+CZ[3].items[p[3]][1];}
+function addPkg(i){var p=PKG[i];
+ qty["0-"+p[1]]=(qty["0-"+p[1]]||0)+1;
+ qty["1-"+p[2]]=(qty["1-"+p[2]]||0)+1;
+ qty["3-"+p[3]]=(qty["3-"+p[3]]||0)+1;
+ render();}
 function render(){
- var h="";
+ var h='<h2 class="cz-cat">Paquetes en oferta — $200 de descuento automático</h2>';
+ PKG.forEach(function(p,i){
+  var antes=pkgPrice(p);
+  h+='<div class="cz-row"><span class="nm">Paquete '+p[0]+'<br><small>Edredón + sábanas + juego de almohadas</small></span>'
+    +'<span class="pr"><s style="color:#888">'+money(antes)+'</s> '+money(antes-200)+'</span>'
+    +'<span class="cz-qty"><button type="button" onclick="addPkg('+i+')" aria-label="Agregar paquete" style="width:auto;border-radius:20px;padding:0 14px;font-size:15px">Agregar</button></span></div>';
+ });
  CZ.forEach(function(c,ci){
   h+='<h2 class="cz-cat">'+c.cat+"</h2>";
   c.items.forEach(function(it,ii){
@@ -46,8 +59,15 @@ function render(){
    var q=qty[ci+"-"+ii]||0;
    if(q>0){sub+=q*it[1]; lines.push("• "+c.cat+" "+it[0]+" × "+q+" — "+money(q*it[1]));}
  });});
+ var nEd=0,nSa=0,nPar=0;
+ CZ[0].items.forEach(function(it,ii){nEd+=qty["0-"+ii]||0;});
+ CZ[1].items.forEach(function(it,ii){nSa+=qty["1-"+ii]||0;});
+ nPar=(qty["3-1"]||0)+(qty["3-3"]||0);
+ var sets=Math.min(nEd,nSa,nPar), desc=200*sets;
+ sub-=desc;
  var free=sub>1000, envio=free?0:ship, total=sub+envio;
- h+='<div class="cz-box"><div class="ln"><span>Subtotal</span><b>'+money(sub)+"</b></div>";
+ h+='<div class="cz-box"><div class="ln"><span>Subtotal</span><b>'+money(sub+desc)+"</b></div>";
+ if(desc>0)h+='<div class="ln"><span>Descuento paquete</span><b class="cz-free">−'+money(desc)+"</b></div>";
  if(free){h+='<div class="ln"><span>Envío</span><b class="cz-free">GRATIS</b></div>';}
  else{
   if(sub>0)h+='<div class="ln"><span>Para envío gratis le faltan</span><b>'+money(1001-sub)+"</b></div>";
@@ -59,7 +79,7 @@ function render(){
  }
  h+='<div class="ln tot"><span>Total</span><span>'+money(total)+"</span></div>";
  var txt="Hola, Inovation Store. Quiero cotizar:\n"+lines.join("\n")
-   +"\nSubtotal: "+money(sub)
+   +"\nSubtotal: "+money(sub+desc)+(desc>0?"\nDescuento paquete: −"+money(desc):"")
    +"\nEnvío: "+(free?"GRATIS":money(envio))
    +"\nTotal: "+money(total);
  h+='<a class="cz-btn" target="_blank" rel="noopener" href="https://wa.me/525636858623?text='+encodeURIComponent(txt)+'">Enviar cotización por WhatsApp</a>';
