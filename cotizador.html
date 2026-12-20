@@ -1,0 +1,95 @@
+<!doctype html><html lang="es"><head>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3625482133841195" crossorigin="anonymous"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cotizador | Inovation Store</title><link rel="stylesheet" href="styles.css?v=28"></head><body><header class="site"><div class="header-in"><a class="logo" href="index.html"><img src="assets/logo.png" alt="Inovation Store"><span><b>INOVATION STORE</b><small>BLANCOS PARA EL HOGAR</small></span></a><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button><nav class="main"><a href="index.html">Inicio</a><div class="drop"><a href="tienda.html">Tienda ▾</a><div class="submenu"><a href="tienda.html">Tienda — Ver todo</a><a href="todo.html">Todos los productos</a><a href="edredones.html">Edredones</a><a href="sabanas.html">Sábanas</a><a href="sabanas-bambu.html">Sábanas de Bambú</a><a href="almohadas.html">Almohadas</a><a href="cortinas.html">Cortinas Blackout</a><a href="cubrecolchones.html">Cubrecolchones</a><a href="protectores.html">Protectores de Colchón</a></div></div><a href="viste-tu-cama.html">Viste tu Cama</a><a href="cotizador.html" class="active">Cotizador</a><a href="ofertas.html">Ofertas</a><a href="videos.html">Videos</a><a href="pass.html">Inovation Pass</a><a href="historia.html">Nosotros</a><a href="contacto.html">Contacto</a></nav><button class="cart-btn" type="button" onclick="openCart()">🛒 <span class="cart-label">Carrito</span> <span class="count cart-count">0</span></button></div></header><main><h1 class="page">Cotizador rápido</h1>
+<p class="lead">Arme su pedido, vea el total con envío y envíenos su cotización por WhatsApp. Envío gratis en compras de más de $1,000.</p>
+<style>
+.cz-wrap{max-width:760px;margin:0 auto;padding:0 14px 30px}
+.cz-cat{margin:22px 0 8px;color:#0B3D91;font-size:20px}
+.cz-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d9e2f2;border-radius:12px;padding:10px 12px;margin:8px 0}
+.cz-row .nm{flex:1;font-weight:600}
+.cz-row .pr{color:#0B3D91;font-weight:700;white-space:nowrap}
+.cz-qty{display:flex;align-items:center;gap:8px}
+.cz-qty button{width:34px;height:34px;border-radius:50%;border:2px solid #E8A90C;background:#fff;color:#0B3D91;font-size:18px;font-weight:700;cursor:pointer}
+.cz-qty b{min-width:20px;text-align:center}
+.cz-box{background:#0B3D91;color:#fff;border-radius:14px;padding:18px;margin-top:26px}
+.cz-box .ln{display:flex;justify-content:space-between;margin:6px 0;font-size:17px}
+.cz-box .tot{font-size:24px;font-weight:800;color:#F2B705;border-top:1px solid #ffffff55;padding-top:10px;margin-top:10px}
+.cz-ship label{display:block;background:#ffffff14;border:1px solid #ffffff33;border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.cz-free{color:#7CFC9A;font-weight:700}
+.cz-btn{display:block;width:100%;text-align:center;background:#25D366;color:#fff;font-weight:800;font-size:18px;padding:14px;border-radius:12px;border:0;cursor:pointer;margin-top:14px;text-decoration:none}
+.cz-copy{background:#E8A90C;color:#0B3D91}
+</style>
+<div class="cz-wrap" id="cz"></div>
+<script>
+var CZ=[
+ {cat:"Edredones hipoalergénicos",items:[["Individual",999],["Matrimonial",1099],["Queen",1199],["King",1299],["King Jumbo",1499]]},
+ {cat:"Sábanas estilo egipcio",items:[["Individual",500],["Matrimonial",600],["Queen",700],["King",800]]},
+ {cat:"Cubrecolchones de bambú",items:[["Individual",900],["Matrimonial",1000],["Queen",1100],["King",1200]]},
+ {cat:"Almohadas de bambú",items:[["Standard",800],["Par Standard",1500],["King",900],["Par King",1700]]},
+ {cat:"Cortinas Blackout Thermal",items:[["1.01 × 1.60 m",550],["1.01 × 2.13 m",650],["1.01 × 2.41 m",750],["1.01 × 2.74 m",800],["2.54 × 2.13 m",1600]]}
+];
+var qty={}, ship=150;
+function money(n){return "$"+n.toLocaleString("es-MX");}
+function render(){
+ var h="";
+ CZ.forEach(function(c,ci){
+  h+='<h2 class="cz-cat">'+c.cat+"</h2>";
+  c.items.forEach(function(it,ii){
+   var k=ci+"-"+ii, q=qty[k]||0;
+   h+='<div class="cz-row"><span class="nm">'+it[0]+'</span><span class="pr">'+money(it[1])+'</span>'
+     +'<span class="cz-qty"><button type="button" onclick="chg(\''+k+'\',-1)" aria-label="Quitar">−</button><b>'+q+'</b>'
+     +'<button type="button" onclick="chg(\''+k+'\',1)" aria-label="Agregar">+</button></span></div>';
+  });
+ });
+ var sub=0, lines=[];
+ CZ.forEach(function(c,ci){c.items.forEach(function(it,ii){
+   var q=qty[ci+"-"+ii]||0;
+   if(q>0){sub+=q*it[1]; lines.push("• "+c.cat+" "+it[0]+" × "+q+" — "+money(q*it[1]));}
+ });});
+ var free=sub>1000, envio=free?0:ship, total=sub+envio;
+ h+='<div class="cz-box"><div class="ln"><span>Subtotal</span><b>'+money(sub)+"</b></div>";
+ if(free){h+='<div class="ln"><span>Envío</span><b class="cz-free">GRATIS</b></div>';}
+ else{
+  if(sub>0)h+='<div class="ln"><span>Para envío gratis le faltan</span><b>'+money(1001-sub)+"</b></div>";
+  h+='<div class="cz-ship">'
+   +'<label><input type="radio" name="czship" value="150"'+(ship===150?" checked":"")+' onchange="setShip(150)"> Entrega a domicilio zona metropolitana — $150 (1 a 2 días hábiles)</label>'
+   +'<label><input type="radio" name="czship" value="50"'+(ship===50?" checked":"")+' onchange="setShip(50)"> Entrega en estación Metro / Metrobús / Mexibús / Tren Ligero / Suburbano — $50</label>'
+   +'<label><input type="radio" name="czship" value="250"'+(ship===250?" checked":"")+' onchange="setShip(250)"> Envío al interior de la República — $250 (hasta 5 días hábiles)</label></div>'
+   +'<div class="ln"><span>Envío</span><b>'+money(envio)+"</b></div>";
+ }
+ h+='<div class="ln tot"><span>Total</span><span>'+money(total)+"</span></div>";
+ var txt="Hola, Inovation Store. Quiero cotizar:\n"+lines.join("\n")
+   +"\nSubtotal: "+money(sub)
+   +"\nEnvío: "+(free?"GRATIS":money(envio))
+   +"\nTotal: "+money(total);
+ h+='<a class="cz-btn" target="_blank" rel="noopener" href="https://wa.me/525636858623?text='+encodeURIComponent(txt)+'">Enviar cotización por WhatsApp</a>';
+ h+='<button type="button" class="cz-btn cz-copy" onclick="copyQuote()">Copiar cotización</button></div>';
+ document.getElementById("cz").innerHTML=h;
+ window._czTxt=txt;
+}
+function chg(k,d){qty[k]=Math.max(0,(qty[k]||0)+d);render();}
+function setShip(v){ship=v;render();}
+function copyQuote(){
+ if(navigator.clipboard){navigator.clipboard.writeText(window._czTxt).then(function(){alert("Cotización copiada. Péguela en WhatsApp.");});}
+}
+render();
+</script>
+</main>
+<aside id="cartDrawer" aria-label="Carrito">
+<h2>Tu carrito</h2><div id="cartItems"></div>
+<p>Total: <b id="cartTotal">$0 MXN</b></p>
+<p>Ganas <b id="cartPoints">0 puntos Pass</b> con esta compra.</p>
+<p><button class="btn" type="button" onclick="alert('Compra con Mercado Pago (demo). Elige tu método en el checkout.')">Comprar con Mercado Pago</button></p>
+<p><button class="btn blue" type="button" onclick="payCartWithStripe()">💳 Pagar con tarjeta (Stripe)</button></p>
+<p><button class="btn" type="button" onclick="alert('Se aplicó tu saldo Inovation Pass.')">Pagar con saldo Pass</button></p>
+<p><button type="button" onclick="clearCart()">Vaciar carrito</button> · <button type="button" onclick="closeCart()">Cerrar</button></p>
+</aside>
+
+<footer><div class="in">
+<div><b>INOVATION STORE</b><br>Blancos Para El Hogar · Azul y dorado<br>Envíos a todo México · Compra segura · Garantía 10 años</div>
+<div><a href="edredones.html">Edredones</a><br><a href="sabanas.html">Sábanas</a><br><a href="cortinas.html">Cortinas</a><br><a href="almohadas.html">Almohadas</a></div>
+<div><a href="viste-tu-cama.html">Viste tu Cama</a><br><a href="ofertas.html">Ofertas</a><br><a href="pass.html">Inovation Pass</a><br><a href="contacto.html">Contacto por WhatsApp</a></div>
+<div><a href="historia.html">Nuestra Historia</a><br><a href="videos.html">Videos</a><br><a href="tienda.html">Tienda</a></div>
+</div></footer>
+<script src="app.js?v=29"></script>
+<script src="chat.js?v=28"></script></body></html>
