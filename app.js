@@ -149,7 +149,8 @@ document.addEventListener('DOMContentLoaded',function(){
       b.classList.add('on');
       var scope=sel.closest('article, .palette-box'); if(!scope)return;
       var price=parseInt(b.getAttribute('data-price'),10), size=b.getAttribute('data-size');
-      var pr=scope.querySelector('.price'); if(pr)pr.innerHTML='$'+price.toLocaleString('es-MX')+' <small>MXN</small>';
+      var pr=scope.querySelector('.price'); if(pr)pr.innerHTML='$'+price.toLocaleString('es-MX')+' <small>MXN'+(b.getAttribute('data-regular')?' · precio de promoción':'')+'</small>';
+      var rg=scope.querySelector('.regular-price'); if(rg){var reg=b.getAttribute('data-regular'); rg.style.display=reg?'':'none'; if(reg)rg.innerHTML='<s>Precio regular $'+parseInt(reg,10).toLocaleString('es-MX')+' MXN</s>';}
       var add=scope.querySelector('[data-add]'); if(add){add.setAttribute('data-price',price); add.setAttribute('data-add', add.getAttribute('data-base')+' — '+size);}
     });
   });
