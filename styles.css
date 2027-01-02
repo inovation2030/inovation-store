@@ -205,3 +205,9 @@ nav.main>a.active{border-radius:12px}
   .chat-fab{right:12px;bottom:12px;width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;font-size:20px}
   .chat-fab-label{display:none}
 }
+
+/* Panel móvil de Tienda pegado al body (no recortable por el nav) */
+.tienda-panel-movil{position:fixed;left:8px;right:8px;top:96px;background:var(--blue,#123a6d);border:1px solid rgba(255,255,255,.35);border-radius:12px;box-shadow:0 18px 30px rgba(0,0,0,.4);padding:6px;z-index:9999;opacity:0;visibility:hidden;transform:translateY(-18px);max-height:0;overflow:hidden;pointer-events:none;transition:opacity .35s ease,transform .35s ease,max-height .45s ease,visibility .35s}
+.tienda-panel-movil.show{opacity:1;visibility:visible;transform:translateY(0);max-height:78vh;overflow-y:auto;pointer-events:auto}
+.tienda-panel-movil a{color:#fff;display:block;padding:12px;border-radius:8px;text-decoration:none;font-size:16px}
+.tienda-panel-movil a:active{background:rgba(255,255,255,.15)}

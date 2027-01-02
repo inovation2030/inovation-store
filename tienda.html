@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head>
 <!-- Google AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3625482133841195" crossorigin="anonymous"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tienda — Todos los productos | Inovation Store</title><link rel="stylesheet" href="styles.css?v=20270101sub"><style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3625482133841195" crossorigin="anonymous"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tienda — Todos los productos | Inovation Store</title><link rel="stylesheet" href="styles.css?v=20270101menu2"><style>
 .trustbar{background:#fff;border-bottom:1px solid var(--line)}.trustbar .in{max-width:1240px;margin:0 auto;padding:12px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.trustbar div{font-size:14px}.trustbar b{color:var(--blue);display:block;font-size:16px}
 .shop-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}.shop-tools input,.shop-tools select{padding:12px 14px;border:1px solid var(--line);border-radius:24px;font-size:15px;background:#fff}.shop-tools input{flex:1;min-width:200px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:9px 15px;font-weight:700;color:var(--blue);cursor:pointer;font-size:14px}.chip.on{background:var(--gold);color:#123a6b;border-color:var(--gold)}
@@ -44,7 +44,7 @@
 <div><a href="viste-tu-cama.html">Viste tu Cama</a><br><a href="ofertas.html">Ofertas</a><br><a href="pass.html">Inovation Pass</a><br><a href="contacto.html">Contacto por WhatsApp</a></div>
 <div><a href="historia.html">Nuestra Historia</a><br><a href="videos.html">Videos</a><br><a href="tienda.html">Tienda</a></div>
 </div></footer>
-<script src="app.js?v=20270101sub"></script><script>
+<script src="app.js?v=20270101menu2"></script><script>
 function orderText(){var c=getCart();if(!c.length)return '';var t=0;var lines=c.map(function(i){t+=i.price*i.qty;return i.name+' x '+i.qty+' — '+money(i.price*i.qty)});return 'Hola Inovation Store, quiero pedir:\n'+lines.join('\n')+'\nTotal productos: '+money(t)}
 function orderWhatsApp(){var txt=orderText();if(!txt){alert('Tu carrito está vacío.');return}window.open('https://wa.me/525636858623?text='+encodeURIComponent(txt),'_blank')}
 function orderEmail(){var txt=orderText();if(!txt){alert('Tu carrito está vacío.');return}location.href='mailto:contacto@inovationstore.com?subject='+encodeURIComponent('Pedido Inovation Store')+'&body='+encodeURIComponent(txt)}

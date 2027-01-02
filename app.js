@@ -125,6 +125,7 @@ document.addEventListener('DOMContentLoaded',function(){
   });
   document.querySelectorAll('nav.main a').forEach(function(a){
     a.addEventListener('click',function(){
+      if(a.parentElement&&a.parentElement.classList.contains('drop'))return;
       document.body.classList.remove('nav-open');
       var t=document.querySelector('.menu-toggle');
       if(t){t.textContent='☰';t.setAttribute('aria-expanded','false');}
@@ -135,7 +136,7 @@ document.addEventListener('DOMContentLoaded',function(){
       document.body.classList.remove('nav-open');
       var t=document.querySelector('.menu-toggle');
       if(t){t.textContent='☰';t.setAttribute('aria-expanded','false');}
-      document.querySelectorAll('.drop.open').forEach(function(d){d.classList.remove('open');var s=d.querySelector('.submenu');if(s)s.style.top='';});
+      document.querySelectorAll('.drop.open').forEach(function(d){d.classList.remove('open');var s=d.querySelector('.submenu');if(s)s.style.top='';});var p=document.getElementById('tiendaPanelMovil');if(p)p.classList.remove('show');
     }
   });
   window.addEventListener('resize',function(){
@@ -194,10 +195,17 @@ document.addEventListener('DOMContentLoaded',function(){
     e.stopPropagation();
     var open=d.classList.toggle('open'), sub=d.querySelector('.submenu');
     b.setAttribute('aria-expanded',open?'true':'false');
-    /* En móvil el submenú es un panel fijo bajo el encabezado: se mide su posición real */
+    /* En móvil el submenú se clona como panel pegado al body: dentro del nav
+       horizontal con overflow quedaba recortado y no se veía en el teléfono. */
     if(window.matchMedia('(max-width:768px)').matches&&sub){
-      if(open){var h=document.querySelector('header.site'), r=h?h.getBoundingClientRect():null; sub.style.top=((r?r.bottom:96)+2)+'px';}
-      else{ sub.style.top=''; }
+      var panel=document.getElementById('tiendaPanelMovil');
+      if(open){
+        if(!panel){panel=document.createElement('div');panel.id='tiendaPanelMovil';panel.className='tienda-panel-movil';document.body.appendChild(panel);}
+        panel.innerHTML=sub.innerHTML;
+        var h=document.querySelector('header.site'), r=h?h.getBoundingClientRect():null;
+        panel.style.top=((r?r.bottom:96)+2)+'px';
+        panel.classList.remove('show'); void panel.offsetWidth; panel.classList.add('show');
+      }else if(panel){ panel.classList.remove('show'); }
     }
   })});
 
