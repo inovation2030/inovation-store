@@ -236,7 +236,7 @@ document.addEventListener('DOMContentLoaded',function(){
    El boton solo se muestra cuando el tamano elegido es Queen (y, en
    unicolor, cuando el color elegido es Blanco). Stripe se conserva. */
 document.addEventListener('DOMContentLoaded',function(){
-  var MP_QUEEN='https://mpago.la/1pZmcpS';
+  var MP_LINKS={'Queen':{url:'https://mpago.la/1pZmcpS',label:'Pagar con Mercado Pago · Queen $1,200'},'King':{url:'https://mpago.la/26rP9NN',label:'Pagar con Mercado Pago · King $1,300'}};
   var path=location.pathname;
   function eligible(art){
     if(art.getAttribute('data-cat')==='doble-vista')return true;
@@ -249,15 +249,16 @@ document.addEventListener('DOMContentLoaded',function(){
     var stripe=art.querySelector('[data-buy-stripe="edredon"]');
     if(!stripe)return;
     var a=document.createElement('a');
-    a.href=MP_QUEEN;a.target='_blank';a.rel='noopener';
+    a.href='#';a.target='_blank';a.rel='noopener';
     a.className='btn mp-queen-btn';
-    a.textContent='Pagar con Mercado Pago · Queen $1,200';
+    a.textContent='Pagar con Mercado Pago';
     a.style.cssText='display:none;text-align:center;text-decoration:none;background:#009ee3;color:#fff;margin-top:8px';
     stripe.insertAdjacentElement('afterend',a);
     function upd(){
       var sz=art.querySelector('.size-opt.on');
-      var queen=sz&&sz.getAttribute('data-size')==='Queen';
-      a.style.display=(queen&&eligible(art))?'block':'none';
+      var link=sz?MP_LINKS[sz.getAttribute('data-size')]:null;
+      if(link){a.href=link.url;a.textContent=link.label;}
+      a.style.display=(link&&eligible(art))?'block':'none';
     }
     art.addEventListener('click',function(){setTimeout(upd,0);});
     upd();
