@@ -44,7 +44,7 @@
 <div><a href="viste-tu-cama.html">Viste tu Cama</a><br><a href="ofertas.html">Ofertas</a><br><a href="pass.html">Inovation Pass</a><br><a href="contacto.html">Contacto por WhatsApp</a></div>
 <div><a href="historia.html">Nuestra Historia</a><br><a href="videos.html">Videos</a><br><a href="tienda.html">Tienda</a></div>
 </div></footer>
-<script src="app-menu3.js?v=20270101menu3"></script><script>
+<script src="app-menu3.js?v=20270101mpqueen"></script><script>
 function orderText(){var c=getCart();if(!c.length)return '';var t=0;var lines=c.map(function(i){t+=i.price*i.qty;return i.name+' x '+i.qty+' — '+money(i.price*i.qty)});return 'Hola Inovation Store, quiero pedir:\n'+lines.join('\n')+'\nTotal productos: '+money(t)}
 function orderWhatsApp(){var txt=orderText();if(!txt){alert('Tu carrito está vacío.');return}window.open('https://wa.me/525636858623?text='+encodeURIComponent(txt),'_blank')}
 function orderEmail(){var txt=orderText();if(!txt){alert('Tu carrito está vacío.');return}location.href='mailto:contacto@inovationstore.com?subject='+encodeURIComponent('Pedido Inovation Store')+'&body='+encodeURIComponent(txt)}

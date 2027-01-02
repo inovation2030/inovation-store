@@ -229,3 +229,37 @@ document.addEventListener('DOMContentLoaded',function(){
     });
   });
 });
+
+/* Mercado Pago Queen (orden de Leonardo 2027-01-01): link fijo $1,200
+   https://mpago.la/1pZmcpS para TODOS los edredones Queen doble vista
+   (5 combinaciones) y tambien el edredon Blanco Queen unicolor.
+   El boton solo se muestra cuando el tamano elegido es Queen (y, en
+   unicolor, cuando el color elegido es Blanco). Stripe se conserva. */
+document.addEventListener('DOMContentLoaded',function(){
+  var MP_QUEEN='https://mpago.la/1pZmcpS';
+  var path=location.pathname;
+  function eligible(art){
+    if(art.getAttribute('data-cat')==='doble-vista')return true;
+    if(/edredones-doble-vista\.html$/.test(path))return true;
+    var h=art.querySelector('h3');
+    var isEdredon=art.getAttribute('data-cat')==='edredones'||/edredones\.html$/.test(path)||/tienda\.html$/.test(path);
+    return !!(isEdredon&&h&&/— Blanco$/.test(h.textContent.trim()));
+  }
+  document.querySelectorAll('article.product').forEach(function(art){
+    var stripe=art.querySelector('[data-buy-stripe="edredon"]');
+    if(!stripe)return;
+    var a=document.createElement('a');
+    a.href=MP_QUEEN;a.target='_blank';a.rel='noopener';
+    a.className='btn mp-queen-btn';
+    a.textContent='Pagar con Mercado Pago · Queen $1,200';
+    a.style.cssText='display:none;text-align:center;text-decoration:none;background:#009ee3;color:#fff;margin-top:8px';
+    stripe.insertAdjacentElement('afterend',a);
+    function upd(){
+      var sz=art.querySelector('.size-opt.on');
+      var queen=sz&&sz.getAttribute('data-size')==='Queen';
+      a.style.display=(queen&&eligible(art))?'block':'none';
+    }
+    art.addEventListener('click',function(){setTimeout(upd,0);});
+    upd();
+  });
+});
