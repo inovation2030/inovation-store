@@ -236,14 +236,14 @@ document.addEventListener('DOMContentLoaded',function(){
    El boton solo se muestra cuando el tamano elegido es Queen (y, en
    unicolor, cuando el color elegido es Blanco). Stripe se conserva. */
 document.addEventListener('DOMContentLoaded',function(){
-  var MP_LINKS={'Queen':{url:'https://mpago.la/1pZmcpS',label:'Pagar con Mercado Pago · Queen $1,200'},'King':{url:'https://mpago.la/26rP9NN',label:'Pagar con Mercado Pago · King $1,300'}};
+  var MP_LINKS={'doble':{'Matrimonial':{url:'https://mpago.la/2ztD4cb',label:'Pagar con Mercado Pago · Matrimonial $1,100'},'Queen':{url:'https://mpago.la/1pZmcpS',label:'Pagar con Mercado Pago · Queen $1,200'},'King':{url:'https://mpago.la/26rP9NN',label:'Pagar con Mercado Pago · King $1,300'}},'blanco':{'Queen':{url:'https://mpago.la/1pZmcpS',label:'Pagar con Mercado Pago · Queen $1,200'},'King':{url:'https://mpago.la/26rP9NN',label:'Pagar con Mercado Pago · King $1,300'}}};
   var path=location.pathname;
   function eligible(art){
-    if(art.getAttribute('data-cat')==='doble-vista')return true;
-    if(/edredones-doble-vista\.html$/.test(path))return true;
+    if(art.getAttribute('data-cat')==='doble-vista')return 'doble';
+    if(/edredones-doble-vista\.html$/.test(path))return 'doble';
     var h=art.querySelector('h3');
     var isEdredon=art.getAttribute('data-cat')==='edredones'||/edredones\.html$/.test(path)||/tienda\.html$/.test(path);
-    return !!(isEdredon&&h&&/— Blanco$/.test(h.textContent.trim()));
+    return (isEdredon&&h&&/— Blanco$/.test(h.textContent.trim()))?'blanco':null;
   }
   document.querySelectorAll('article.product').forEach(function(art){
     var stripe=art.querySelector('[data-buy-stripe="edredon"]');
@@ -256,9 +256,9 @@ document.addEventListener('DOMContentLoaded',function(){
     stripe.insertAdjacentElement('afterend',a);
     function upd(){
       var sz=art.querySelector('.size-opt.on');
-      var link=sz?MP_LINKS[sz.getAttribute('data-size')]:null;
+      var kind=eligible(art); var link=(sz&&kind)?MP_LINKS[kind][sz.getAttribute('data-size')]:null;
       if(link){a.href=link.url;a.textContent=link.label;}
-      a.style.display=(link&&eligible(art))?'block':'none';
+      a.style.display=link?'block':'none';
     }
     art.addEventListener('click',function(){setTimeout(upd,0);});
     upd();
