@@ -264,3 +264,65 @@ document.addEventListener('DOMContentLoaded',function(){
     upd();
   });
 });
+
+/* ---------- Mercado Pago carrito completo (Checkout Pro vía Cloudflare) ----------
+   Botón en el carrito: manda SKU+cantidad+variante al Worker, que pone
+   precios del servidor y crea la preferencia. Stripe y links fijos se conservan. */
+var MP_WORKER_URL='https://inovation-checkout.inovationstore.workers.dev/checkout';
+function mpNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function mpSkuFor(it){
+  var n=mpNorm(it.name),p=it.price;
+  if(/banera/.test(n))return p>=2999?'inv-banera-56':'inv-banera-47';
+  if(/almohada/.test(n)){var par=/par/.test(n);if(/king/.test(n))return par?'inv-almohada-par-king':'inv-almohada-king';return par?'inv-almohada-par-standard':'inv-almohada-standard'}
+  if(/cortina/.test(n)){
+    if(/2\.54/.test(n))return 'inv-cortina-254x213';
+    var m=n.match(/1\.01\s*x\s*(1\.60|2\.13|2\.41|2\.74)/),pan=/2 panel/.test(n)?'2':'1';
+    var med=m?m[1].replace('.',''):'213';
+    return 'inv-cortina-101x'+med+'-'+pan;
+  }
+  if(/cubrecolchon/.test(n))return {900:'inv-cubrecolchon-individual',1000:'inv-cubrecolchon-matrimonial',1100:'inv-cubrecolchon-queen',1200:'inv-cubrecolchon-king'}[p]||null;
+  if(/protector/.test(n))return 'inv-protector-impermeable';
+  if(/sabana/.test(n)&&/bambu/.test(n))return 'inv-sabana-bambu-blanco';
+  if(/sabana/.test(n))return {500:'inv-sabana-egipcia-individual',600:'inv-sabana-egipcia-matrimonial',700:'inv-sabana-egipcia-queen',800:'inv-sabana-egipcia-king'}[p]||null;
+  if(/edredon/.test(n))return {999:'inv-edredon-individual',1099:'inv-edredon-matrimonial',1199:'inv-edredon-queen',1299:'inv-edredon-king',1499:'inv-edredon-king-jumbo'}[p]||null;
+  return null;
+}
+function payCartWithMercadoPago(btn){
+  var c=getCart();
+  if(!c.length){alert('Tu carrito está vacío.');return}
+  var items=[],subtotal=0;
+  for(var i=0;i<c.length;i++){
+    var sku=mpSkuFor(c[i]);
+    if(!sku){alert('No pude identificar "'+c[i].name+'" para Mercado Pago. Pídelo por WhatsApp.');return}
+    items.push({sku:sku,quantity:c[i].qty,variant:c[i].name});
+    subtotal+=c[i].price*c[i].qty;
+  }
+  var fee=shipFee(subtotal,getShip());
+  if(subtotal<=FREE_SHIP_MIN&&!getShip()){alert('Elige cómo será la entrega para calcular el envío.');return}
+  if(fee>0)items.push({sku:'inv-envio-'+getShip(),quantity:1});
+  if(btn){btn.disabled=true;btn.textContent='Creando cobro…'}
+  fetch(MP_WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items})})
+    .then(function(r){return r.json()})
+    .then(function(d){
+      if(!d||!d.init_point)throw new Error('sin init_point');
+      window.location.href=d.init_point;
+    })
+    .catch(function(){
+      if(btn){btn.disabled=false;btn.textContent='💙 Pagar con Mercado Pago'}
+      alert('No se pudo crear el cobro de Mercado Pago. Intenta de nuevo o pide por WhatsApp.');
+    });
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var drawer=document.getElementById('cartDrawer');
+  if(!drawer||document.getElementById('mpCartBtn'))return;
+  var p=document.createElement('p');
+  var b=document.createElement('button');
+  b.type='button';b.id='mpCartBtn';b.className='btn';
+  b.style.cssText='background:#009ee3;color:#fff;width:100%';
+  b.textContent='💙 Pagar con Mercado Pago';
+  b.addEventListener('click',function(){payCartWithMercadoPago(b)});
+  p.appendChild(b);
+  var stripeBtn=drawer.querySelector('[onclick*="payCartWithStripe"]');
+  if(stripeBtn&&stripeBtn.parentElement)drawer.insertBefore(p,stripeBtn.parentElement);
+  else drawer.appendChild(p);
+});
