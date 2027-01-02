@@ -183,16 +183,17 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){addToCart(b.getAttribute('data-add'),parseInt(b.getAttribute('data-price')||'0',10))})});
   document.querySelectorAll('[data-buy-stripe]').forEach(function(b){b.addEventListener('click',function(){buyWithStripe(b)})});
   document.querySelectorAll('.drop>button, .drop>a').forEach(function(b){b.addEventListener('click',function(e){
-    /* Click en Tienda: abre el catalogo completo (tienda.html) y ahi el
-       submenu se desliza hacia abajo. Ya estando en Tienda, el click
-       desliza/abre y cierra el submenu sin salir de la pagina. */
-    var href=b.getAttribute('href')||'';
-    var enTienda=/tienda\.html$/.test(location.pathname);
-    if(href.indexOf('tienda.html')===0 && !enTienda){return;}
-    if(window.matchMedia('(max-width:768px)').matches && !enTienda){return;}
+    /* Click en Tienda (orden de Leonardo): el PRIMER click despliega el
+       submenu deslizandose hacia abajo, en cualquier pagina. El SEGUNDO
+       click (submenu ya abierto) abre el catalogo completo tienda.html.
+       Cada entrada del submenu tiene su propio acceso a su categoria, y
+       solo al entrar a Tienda/Todos se ven todos los productos. */
+    var d=b.parentElement;
+    if(d.classList.contains('open')){return;}
     e.preventDefault();
     e.stopPropagation();
-    var d=b.parentElement, open=d.classList.toggle('open'), sub=d.querySelector('.submenu');
+    var open=d.classList.toggle('open'), sub=d.querySelector('.submenu');
+    b.setAttribute('aria-expanded',open?'true':'false');
     /* En móvil el submenú es un panel fijo bajo el encabezado: se mide su posición real */
     if(window.matchMedia('(max-width:768px)').matches&&sub){
       if(open){var h=document.querySelector('header.site'), r=h?h.getBoundingClientRect():null; sub.style.top=((r?r.bottom:96)+2)+'px';}

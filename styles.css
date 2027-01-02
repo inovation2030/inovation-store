@@ -13,8 +13,9 @@ nav.main>a,nav.main .drop>button,nav.main .drop>a{color:#fff;background:none;bor
 nav.main>a:hover,nav.main .drop>button:hover,nav.main .drop>a:hover{color:var(--gold2)}
 nav.main>a.active{background:var(--gold);color:#123a6b;border-radius:20px;font-weight:700}
 .drop{position:relative}
-.drop .submenu{display:none;position:absolute;top:100%;left:0;background:#fff;min-width:240px;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.25);padding:8px;z-index:99}
-.drop:hover .submenu,.drop.open .submenu{display:block}
+.drop .submenu{position:absolute;top:100%;left:0;background:#fff;min-width:240px;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.25);padding:8px;z-index:99;opacity:0;visibility:hidden;transform:translateY(-14px);max-height:0;overflow:hidden;pointer-events:none;transition:opacity .35s ease,transform .35s ease,max-height .45s ease,visibility .35s}
+.drop.open .submenu{opacity:1;visibility:visible;transform:translateY(0);max-height:640px;pointer-events:auto}
+@media(hover:hover) and (min-width:769px){.drop:hover .submenu{opacity:1;visibility:visible;transform:translateY(0);max-height:640px;pointer-events:auto}}
 .submenu a{display:block;padding:10px 12px;color:var(--ink);border-radius:7px}
 .submenu a:hover{background:#fdf3d0;color:var(--blue)}
 .cart-btn{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:var(--gold);color:#123a6b;border:0;border-radius:24px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:15px;height:48px}
@@ -104,9 +105,9 @@ nav.main::-webkit-scrollbar{display:none}
 nav.main>a,nav.main .drop>button,nav.main .drop>a{display:block;flex:0 0 auto;width:auto;text-align:left;padding:12px 11px;border-bottom:0;white-space:nowrap;font-size:14px}
 nav.main>a.active{border-radius:12px}
 .drop{position:relative}
-.drop .submenu{position:fixed;left:8px;right:8px;top:96px;display:none;min-width:0;background:var(--blue);border:1px solid rgba(255,255,255,.3);border-radius:10px;box-shadow:0 18px 30px rgba(0,0,0,.35);padding:6px;z-index:70}
-.drop:hover .submenu{display:none}
-.drop.open .submenu{display:block}
+.drop .submenu{position:fixed;left:8px;right:8px;top:96px;min-width:0;background:var(--blue);border:1px solid rgba(255,255,255,.3);border-radius:10px;box-shadow:0 18px 30px rgba(0,0,0,.35);padding:6px;z-index:70;opacity:0;visibility:hidden;transform:translateY(-18px);max-height:0;overflow:hidden;pointer-events:none;transition:opacity .35s ease,transform .35s ease,max-height .45s ease,visibility .35s}
+.drop:hover .submenu{opacity:0;visibility:hidden;transform:translateY(-18px);max-height:0;pointer-events:none}
+.drop.open .submenu{opacity:1;visibility:visible;transform:translateY(0);max-height:78vh;overflow-y:auto;pointer-events:auto}
 .submenu a{color:#fff;display:block;padding:11px 12px;border-radius:8px}
 .submenu a:hover{background:rgba(255,255,255,.12);color:#fff}
 }
